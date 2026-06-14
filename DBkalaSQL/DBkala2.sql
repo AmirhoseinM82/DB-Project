@@ -1,0 +1,15 @@
+CREATE TABLE CustomerTax
+(
+  Amount NUMERIC(10 ,2) NOT NULL,
+  CID INT NOT NULL,
+  PRIMARY KEY (CID),
+  FOREIGN KEY (CID) REFERENCES Customer(CID)
+);
+
+CREATE TABLE ProductTax
+(
+  Amount NUMERIC(10 ,2) NOT NULL,
+  Pname VARCHAR(255) NOT NULL,
+  PRIMARY KEY (Pname),
+  FOREIGN KEY (Pname) REFERENCES Product(Pname)
+);

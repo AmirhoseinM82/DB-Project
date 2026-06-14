@@ -1,0 +1,18 @@
+CREATE TABLE Wallet
+(
+  Balance NUMERIC(10 ,2) NOT NULL,
+  DeptCeiling NUMERIC(10 ,2) NOT NULL,
+  CID INT NOT NULL,
+  PRIMARY KEY (CID),
+  FOREIGN KEY (CID) REFERENCES Customer(CID)
+);
+
+CREATE TABLE History
+(
+  Date DATE NOT NULL,
+  operationType VARCHAR(255) NOT NULL CHECK (operationType IN ('Deposit', 'Withdraw')),
+  Amount NUMERIC(10 ,2) NOT NULL,
+  CID INT NOT NULL,
+  PRIMARY KEY (Date, CID),
+  FOREIGN KEY (CID) REFERENCES Wallet(CID)
+);
